@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="panel auth">
+    <h1>{{ "Редактирование" if movie else "Новый фильм" }}</h1>
+    <form method="post">
+        <label>Название
+            <input name="title" required maxlength="200" value="{{ movie[1] if movie else '' }}" placeholder="Например, Интерстеллар">
+        </label>
+        <label>Год выпуска
+            <input name="year" type="number" min="1888" max="2100" required value="{{ movie[2] if movie else '' }}" placeholder="2014">
+        </label>
+        <label>Жанр
+            <input name="genre" required maxlength="80" value="{{ movie[3] if movie else '' }}" placeholder="Фантастика">
+        </label>
+        <label>Личная оценка (1–10)
+            <input name="rating" type="number" min="1" max="10" required value="{{ movie[4] if movie else '' }}" placeholder="10">
+        </label>
+        <button>Сохранить</button>
+        <a class="button secondary" href="{{ url_for('index') }}">Отмена</a>
+    </form>
+</div>
+{% endblock %}

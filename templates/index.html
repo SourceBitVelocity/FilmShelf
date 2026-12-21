@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="heading">
+    <div><h1>Моя коллекция</h1><p>Фильмов в коллекции: {{ movies|length }}</p></div>
+    <a class="button" href="{{ url_for('movie_form') }}">+ Добавить фильм</a>
+</div>
+{% if movies %}
+<div class="grid">
+    {% for movie in movies %}
+    <article class="panel">
+        <div class="rating">★ {{ movie[4] }}/10</div>
+        <h2>{{ movie[1] }}</h2>
+        <p>{{ movie[2] }} год · {{ movie[3] }}</p>
+        <div class="actions">
+            <a class="button secondary" href="{{ url_for('movie_form', movie_id=movie[0]) }}">Изменить</a>
+            <form method="post" action="{{ url_for('delete_movie', movie_id=movie[0]) }}"
+                  onsubmit="return confirm('Удалить фильм?')">
+                <button class="danger">Удалить</button>
+            </form>
+        </div>
+    </article>
+    {% endfor %}
+</div>
+{% else %}
+<div class="panel empty">
+    <h2>Коллекция пока пуста</h2>
+    <p>Добавьте свой первый фильм.</p>
+    <a class="button" href="{{ url_for('movie_form') }}">+ Добавить фильм</a>
+</div>
+{% endif %}
+{% endblock %}

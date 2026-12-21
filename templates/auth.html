@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="panel auth">
+    <h1>{{ "Регистрация" if register else "Вход в аккаунт" }}</h1>
+    <p>Личная коллекция фильмов</p>
+    <form method="post">
+        <label>Имя пользователя
+            <input name="username" required maxlength="80" placeholder="Введите имя">
+        </label>
+        <label>Пароль
+            <input name="password" type="password" required {% if register %}minlength="6"{% endif %} placeholder="Введите пароль">
+        </label>
+        <button>{{ "Создать аккаунт" if register else "Войти" }}</button>
+    </form>
+    {% if register %}
+    <p>Уже есть аккаунт? <a href="{{ url_for('login') }}">Войти</a></p>
+    {% else %}
+    <p>Нет аккаунта? <a href="{{ url_for('register') }}">Зарегистрироваться</a></p>
+    {% endif %}
+</div>
+{% endblock %}
