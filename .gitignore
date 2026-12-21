@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+
+# Секреты и локальная конфигурация
+.env
+.env.*
+!.env.example
+
+# Инструменты разработки
+.pytest_cache/
+.coverage
+htmlcov/
+.idea/
+.vscode/
+
+# Файлы операционной системы
+.DS_Store
+Thumbs.db
