@@ -30,13 +30,14 @@
 
 ## Проверки
 
-Для локальной проверки использовались Windows и Python 3.12.14. Ранее выполненные проверки: `pip check` завершился сообщением `No broken requirements found`; `py_compile` для приложения и тестов прошёл; `python -m pytest -q` дал **24 passed in 17.85s**.
+Для локальной проверки использовались Windows и Python 3.12.14. Ранее выполненные проверки: `pip check` завершился сообщением `No broken requirements found`; `py_compile` для приложения и тестов прошёл; `python -m pytest -q` дал **24 passed in 17.83s**.
+Docker Compose was built and started successfully with Docker Desktop 29.10.2 and PostgreSQL 17.12. The database healthcheck passed. A live HTTP integration scenario verified registration, login, and movie create, update, and delete against PostgreSQL; the temporary test account was removed afterward.
 
 Тесты подменяют подключение к базе SQLite-совместимой заглушкой. Поэтому они проверяют логику Flask и SQL-сценарии через адаптер, а не интеграцию с настоящим PostgreSQL.
 
 ## Ограничения
 
-- Docker и PostgreSQL в среде проверки недоступны; запуск приложения в Docker и интеграционный прогон с PostgreSQL не выполнялись.
+- Docker/PostgreSQL are now verified locally: Compose build and startup passed, PostgreSQL became healthy, and live CRUD requests completed successfully.
 - GitHub Actions/CI не настраивались.
 - В проекте сохранены учебные настройки разработки; проект не заявляется как production-ready.
 - Авторство существующего исходного приложения принадлежит пользователю; добавленные тесты и материалы подготовки не меняют это авторство.
