@@ -24,9 +24,9 @@
 | Короткий SHA | SHA | Сообщение | Назначение |
 | --- | --- | --- | --- |
 | `eaa74db` | `eaa74db04f2448cebe33bbcdf240d724de3a7b3e` | `chore: initialize repository and ignore local artifacts` | Исходный коммит удалённого репозитория с `.gitignore`. |
-| `8ec3194` | `8ec3194` | `test: add Flask application coverage` | Tests, development dependencies, and README update. |
-| `78a41c3` | `78a41c3` | `docs: add publication report` | Publication report. |
-| `0c18af8` | `0c18af8` | `feat: publish FilmShelf application` | Existing application source files. |
+| `8ec3194` | `8ec3194cc59ef92224dfb94c1ce3acec2dc14ea3` | `test: add Flask application coverage` | Tests, development dependencies, and README update. |
+| `78a41c3` | `78a41c3399ed14b01f32ab56b87d349458f7c7d7` | `docs: add publication report` | Publication report. |
+| `0c18af8` | `0c18af85018151f2f24c872e916ba6ccc135815c` | `feat: publish FilmShelf application` | Existing application source files. |
 
 ## Проверки
 
