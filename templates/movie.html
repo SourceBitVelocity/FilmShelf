@@ -1,7 +1,9 @@
 {% extends "base.html" %}
 {% block content %}
 <div class="panel auth">
+    <p class="eyebrow">МОЯ ФИЛЬМОТЕКА</p>
     <h1>{{ "Редактирование" if movie else "Новый фильм" }}</h1>
+    <p class="auth-intro">{{ "Обновите детали фильма в своей коллекции." if movie else "Добавьте фильм и сохраните свою оценку." }}</p>
     <form method="post">
         <label>Название
             <input name="title" required maxlength="200" value="{{ movie[1] if movie else '' }}" placeholder="Например, Интерстеллар">
@@ -15,7 +17,7 @@
         <label>Личная оценка (1–10)
             <input name="rating" type="number" min="1" max="10" required value="{{ movie[4] if movie else '' }}" placeholder="10">
         </label>
-        <button>Сохранить</button>
+        <button class="primary">{{ "Сохранить изменения" if movie else "Добавить в коллекцию" }}</button>
         <a class="button secondary" href="{{ url_for('index') }}">Отмена</a>
     </form>
 </div>

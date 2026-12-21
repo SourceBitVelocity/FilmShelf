@@ -8,17 +8,20 @@
 </head>
 <body>
 <header>
-    <a class="brand" href="/">🎬 FilmShelf</a>
+    <a class="brand" href="/" aria-label="FilmShelf — главная">
+        <span class="brand-mark" aria-hidden="true">F</span>
+        <span>Film<span class="brand-light">Shelf</span></span>
+    </a>
     {% if session.get('user_id') %}
     <div class="account">
-        <span>{{ session.username }}</span>
+        <span class="account-name"><span class="account-dot" aria-hidden="true"></span>{{ session.username }}</span>
         <form action="{{ url_for('logout') }}" method="post"><button class="secondary">Выйти</button></form>
     </div>
     {% endif %}
 </header>
 <main>
     {% for message in get_flashed_messages() %}
-    <div class="notice">{{ message }}</div>
+    <div class="notice" role="status">{{ message }}</div>
     {% endfor %}
     {% block content %}{% endblock %}
 </main>

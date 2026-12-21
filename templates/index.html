@@ -1,21 +1,29 @@
 {% extends "base.html" %}
 {% block content %}
 <div class="heading">
-    <div><h1>Моя коллекция</h1><p>Фильмов в коллекции: {{ movies|length }}</p></div>
-    <a class="button" href="{{ url_for('movie_form') }}">+ Добавить фильм</a>
+    <div>
+        <p class="eyebrow">ВАША ЛИЧНАЯ ФИЛЬМОТЕКА</p>
+        <h1>Моя коллекция</h1>
+        {% set count = movies|length %}
+        <p class="collection-count">{{ count }} <span>{{ 'фильм' if count % 10 == 1 and count % 100 != 11 else 'фильма' if count % 10 in [2, 3, 4] and count % 100 not in [12, 13, 14] else 'фильмов' }}</span> в вашей подборке</p>
+    </div>
+    <a class="button add-button" href="{{ url_for('movie_form') }}"><span aria-hidden="true">＋</span> Добавить фильм</a>
 </div>
 {% if movies %}
 <div class="grid">
     {% for movie in movies %}
     <article class="panel">
-        <div class="rating">★ {{ movie[4] }}/10</div>
-        <h2>{{ movie[1] }}</h2>
-        <p>{{ movie[2] }} год · {{ movie[3] }}</p>
+        <div class="poster" aria-hidden="true"><span>{{ movie[1][:1] }}</span><i></i></div>
+        <div class="film-content">
+            <div class="film-meta"><span>{{ movie[3] }}</span><span class="rating"><span aria-hidden="true">★</span> {{ movie[4] }}<small>/10</small></span></div>
+            <h2>{{ movie[1] }}</h2>
+            <p class="film-year">{{ movie[2] }} год выпуска</p>
+        </div>
         <div class="actions">
             <a class="button secondary" href="{{ url_for('movie_form', movie_id=movie[0]) }}">Изменить</a>
             <form method="post" action="{{ url_for('delete_movie', movie_id=movie[0]) }}"
                   onsubmit="return confirm('Удалить фильм?')">
-                <button class="danger">Удалить</button>
+                <button class="danger" aria-label="Удалить фильм {{ movie[1] }}">Удалить</button>
             </form>
         </div>
     </article>
@@ -23,9 +31,11 @@
 </div>
 {% else %}
 <div class="panel empty">
-    <h2>Коллекция пока пуста</h2>
-    <p>Добавьте свой первый фильм.</p>
-    <a class="button" href="{{ url_for('movie_form') }}">+ Добавить фильм</a>
+    <div class="empty-art" aria-hidden="true"><span>✦</span><span>▰</span><span>✦</span></div>
+    <p class="eyebrow">ПЕРВЫЙ КАДР</p>
+    <h2>Ваша коллекция начинается здесь</h2>
+    <p>Сохраните любимый фильм, чтобы он всегда был под рукой.</p>
+    <a class="button" href="{{ url_for('movie_form') }}">＋ Добавить первый фильм</a>
 </div>
 {% endif %}
 {% endblock %}
